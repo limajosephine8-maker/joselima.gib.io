@@ -1,0 +1,50 @@
+<button class="ppt-btn" onclick="openModernPPT()">
+  <span>View Presentation</span>
+  <div class="icon">↗</div>
+</button>
+
+<div id="ppt-overlay" class="ppt-overlay">
+  <button class="close-btn" onclick="closeModernPPT()">×</button>
+  <iframe id="ppt-frame" src="https://docs.google.com/presentation/d/e/2PACX-1vTuc9pcJ0QzHF8eLwtwb7ZZpbTr5v9WuS55IJKPTktYeQXseMcmomXLC_PdLI2J8ZtpvJ2xlZBIdMgL/pub?start=true&loop=false&delayms=3000" frameborder="0" allowfullscreen="true"></iframe>
+</div>
+
+<style>
+  /* Modern Button Style */
+  .ppt-btn {
+    background: #000; color: #fff; border: none; padding: 15px 30px;
+    font-family: sans-serif; font-weight: bold; cursor: pointer;
+    border-radius: 50px; transition: transform 0.3s, background 0.3s;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .ppt-btn:hover { background: #333; transform: scale(1.05); }
+
+  /* Overlay Style */
+  .ppt-overlay {
+    display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: #000; z-index: 9999;
+  }
+  .ppt-overlay iframe { width: 100%; height: 100%; }
+  
+  /* Minimal Close Button */
+  .close-btn {
+    position: absolute; top: 20px; right: 20px; background: rgba(255,255,255,0.1);
+    color: white; border: none; font-size: 30px; cursor: pointer; padding: 10px 20px;
+    border-radius: 10px; z-index: 10000;
+  }
+</style>
+
+<script>
+function openModernPPT() {
+    const overlay = document.getElementById("ppt-overlay");
+    overlay.style.display = "block";
+    
+    // Request Browser Fullscreen
+    if (overlay.requestFullscreen) overlay.requestFullscreen();
+    else if (overlay.webkitRequestFullscreen) overlay.webkitRequestFullscreen();
+}
+
+function closeModernPPT() {
+    document.exitFullscreen();
+    document.getElementById("ppt-overlay").style.display = "none";
+}
+</script>
