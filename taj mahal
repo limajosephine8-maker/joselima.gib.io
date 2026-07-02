@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hampi Virtual Tour</title>
+    <!-- Pannellum CSS & JS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.7/build/pannellum.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.7/build/pannellum.js"></script>
+    
+    <style>
+        body { margin: 0; background: #0f172a; font-family: 'Inter', sans-serif; color: white; }
+        #panorama { width: 100%; height: 80vh; }
+        .tour-header { padding: 20px; text-align: center; }
+        /* Custom Hotspot Styling */
+        .custom-hotspot { height: 40px; width: 40px; background: rgba(255, 255, 255, 0.3); border-radius: 50%; border: 2px solid white; cursor: pointer; transition: 0.3s; }
+        .custom-hotspot:hover { background: rgba(255, 255, 255, 0.6); transform: scale(1.2); }
+    </style>
+</head>
+<body>
+
+<div class="tour-header">
+    <h1 style="margin: 0;">Explore The Stone Chariot, Hampi</h1>
+    <p>Click the markers to learn about the history of the site.</p>
+</div>
+
+<div id="panorama"></div>
+
+<script>
+    pannellum.viewer('panorama', {
+        "type": "equirectangular",
+        "panorama": "YOUR_IMAGE_URL_HERE.jpg", // Replace with your 360 image URL
+        "autoLoad": true,
+        "hotSpots": [
+            {
+                "pitch": 0,
+                "yaw": 120,
+                "type": "info",
+                "text": "The Stone Chariot is a shrine dedicated to Garuda, the vehicle of Lord Vishnu.",
+                "createTooltipFunc": hotSpotTooltip
+            },
+            {
+                "pitch": -10,
+                "yaw": -50,
+                "type": "info",
+                "text": "The wheels of the chariot are carved so intricately that they could originally rotate.",
+                "createTooltipFunc": hotSpotTooltip
+            }
+        ]
+    });
+
+    function hotSpotTooltip(hotSpotDiv, args) {
+        hotSpotDiv.classList.add('custom-hotspot');
+        var span = document.createElement('span');
+        span.innerHTML = args;
+        span.style.cssText = "background: rgba(0,0,0,0.8); padding: 10px; border-radius: 8px; font-size: 14px;";
+        hotSpotDiv.appendChild(span);
+    }
+</script>
+
+</body>
+</html>
